@@ -342,11 +342,12 @@
       });
     }
     const fijos = $$('.barra, .rail, #dock, .ex-rotulo, .ex-salir, .ex-brujula, .ex-mundos, .ex-ayuda, #fichas .ficha').map(e => caja(e.getBoundingClientRect())).filter(r => r.right - r.left > 2);
+    if (global.CuevaMovil && CuevaMovil.activo) contenido.push(...CuevaMovil.hojas());   // móvil: la hoja de contenido entera
     zc.contenido = contenido; zc.fijos = fijos;
     // las etiquetas de ciudad del mapa tampoco se ponen encima del texto
     document.querySelectorAll('.anot-ciudad').forEach(el => {
       const r = el.querySelector('.anot-texto').getBoundingClientRect(), c = el.querySelector('i').getBoundingClientRect();
-      const q = { left: Math.min(r.left, c.left), right: Math.max(r.right, c.right), top: Math.min(r.top, c.top), bottom: Math.max(r.bottom, c.bottom) };
+      const q = r.width > 0 ? { left: Math.min(r.left, c.left), right: Math.max(r.right, c.right), top: Math.min(r.top, c.top), bottom: Math.max(r.bottom, c.bottom) } : caja(c);   // sin nombre visible cuenta solo el punto
       el.classList.toggle('tapada', contenido.some(z => solapa(q, z, 4)));
     });
     // el botón del equipo de agentes se aparta al borde si el contenido pasa por debajo

@@ -257,17 +257,17 @@ void main(){
     nucleo: { dist: 18.5, elev: .1, osc: .55, oscV: .13, fov: 34, y: 0, lado: 1.25 },
     flujo: { dist: 16, elev: .62, rot: .045, fov: 36, y: 0 },
     capas: { dist: 17.5, elev: .32, rot: .07, fov: 34, y: .2, brillo: 1.25 },
-    obra: { dist: 18.5, elev: .4, rot: .04, fov: 34, y: .6 },
+    obra: { dist: 18.5, elev: .4, rot: .04, fov: 34, y: .6, mov: 1.95 },
     neuronas: { dist: 16.5, elev: .3, rot: .05, fov: 34, y: 0 },
-    ciudad: { dist: 18, elev: .42, rot: .04, fov: 34, y: .1, brillo: 1.5 },
-    industria: { dist: 20, elev: .5, rot: .035, fov: 34, y: 0, brillo: 1.3 },
+    ciudad: { dist: 18, elev: .42, rot: .04, fov: 34, y: .1, brillo: 1.5, mov: 2.25 },
+    industria: { dist: 20, elev: .5, rot: .035, fov: 34, y: 0, brillo: 1.3, mov: 2.05 },
     red: { dist: 17.5, elev: .46, rot: .035, fov: 34, y: .4 },
-    territorio: { dist: 19, elev: .8, osc: .1, oscV: .09, fov: 34, y: -.8, brillo: 1.35, lado: .95, fijo: 1 },
+    territorio: { dist: 19, elev: .8, osc: .1, oscV: .09, fov: 34, y: -.8, brillo: 1.35, lado: .95, fijo: 1, mov: 1.5 },
     orbitas: { dist: 17, elev: .34, rot: .04, fov: 36, y: 0 },
     texto: { dist: 14.5, elev: .04, osc: .22, oscV: .2, fov: 34, y: 0 }
   };
-  const CLAVES = ['dist', 'elev', 'rot', 'fov', 'y', 'osc', 'oscV', 'lado', 'brillo', 'fijo'];
-  const DEF = { rot: 0, osc: 0, oscV: .15, lado: 1, brillo: 1, fijo: 0 };
+  const CLAVES = ['dist', 'elev', 'rot', 'fov', 'y', 'osc', 'oscV', 'lado', 'brillo', 'fijo', 'mov'];
+  const DEF = { rot: 0, osc: 0, oscV: .15, lado: 1, brillo: 1, fijo: 0, mov: 1.8 };
   const suave = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
   function mezclaCam(a, b, t) {
     const o = {};
@@ -287,7 +287,7 @@ void main(){
     act: 0, progPrev: 1, estela: .45, foco: 18,
     w: 0, h: 0, dpr: 1, escala: 1, fps: 60, fpsAcc: 0, fpsN: 0, ajuste: 0, reducido: false,
     PV: null, esc: null, b: null, prog_: {}, limpiar: true,
-    claro: 1, claroObj: 1, fondo: [.961, .965, .973], fondoObj: [.961, .965, .973], zoom: 1, zoomObj: 1, explorar: false
+    escena: 0, escenaObj: 0, escenaY: .48, escenaK: 1, claro: 1, claroObj: 1, fondo: [.961, .965, .973], fondoObj: [.961, .965, .973], zoom: 1, zoomObj: 1, explorar: false
   };
 
   function crearDestinos() {
@@ -452,6 +452,9 @@ void main(){
     c.oscAmp = lerp(c.oscAmp, o.osc || 0, k);
     c.lm = lerp(c.lm, o.lado != null ? o.lado : 1, k);
     c.br = lerp(c.br, o.brillo != null ? o.brillo : 1, k);
+    c.mv = lerp(c.mv || 1.8, o.mov != null ? o.mov : 1.8, k);
+    E.escena = lerp(E.escena, E.escenaObj && !E.explorar ? 1 : 0, 1 - Math.exp(-dtReal * 3.2));
+    E.escY = lerp(E.escY == null ? E.escenaY : E.escY, E.escenaY, 1 - Math.exp(-dtReal * 3.2));
     if (!E.reducido) c.yaw += dt * (o.rot || 0);
     // formas con orientación propia (logo, mapa, firma): el giro acumulado vuelve suavemente a la vuelta entera más cercana
     c.fj = lerp(c.fj || 0, o.fijo || 0, k);
@@ -482,12 +485,14 @@ void main(){
     const asp = E.w / E.h;
     const retrato = asp < .9;
     const sx = retrato ? 0 : E.lado * .36 * c.lm * Math.min(1.1, asp / 1.5);
-    const sy = retrato ? (Math.abs(E.ladoObj) > 0 ? .3 : 0) : 0;
+    // móvil: la materia vive en el escenario de arriba y cabe de lado a lado; el texto va en la hoja de debajo
+    const es = retrato ? E.escena : 0; E.esF = es;
+    const sy = retrato ? lerp(Math.abs(E.ladoObj) > 0 ? .3 : 0, E.escY, es) : 0;
     const osc = c.oscAmp * Math.sin(E.t * (o.oscV || .15));
     const quieto = 1 - .85 * c.fj;   // el mapa no gira con el desplazamiento ni con el ratón
     const yaw = c.yaw + osc + (r.sx * .28 + E.scroll * .55) * quieto + ob.yaw;
     const elev = Math.max(.06, Math.min(1.35, c.elev + r.sy * -.12 + E.scroll * .06 + ob.pitch));
-    const dist = c.dist * (retrato ? 1.32 : 1) * (1 - E.scroll * .04) * E.zoom;
+    const dist = c.dist * (retrato ? lerp(1.32, c.mv * Math.max(Math.pow(.46 / asp, .85), E.escenaK), es) : 1) * (1 - E.scroll * .04) * E.zoom;
     const ojo = [Math.sin(yaw) * Math.cos(elev) * dist, c.y + Math.sin(elev) * dist, Math.cos(yaw) * Math.cos(elev) * dist];
     const obj = [0, c.y, 0];
     const vista = mirar(ojo, obj, [0, 1, 0]);
@@ -547,9 +552,9 @@ void main(){
     gl.uniformMatrix4fv(pp.u('uPV'), false, PV);
     gl.uniform1f(pp.u('uProg'), E.prog); gl.uniform1f(pp.u('uT'), E.t);
     const dens = Math.sqrt(160000 / E.dibujar);
-    gl.uniform1f(pp.u('uTam'), 1.55 * Math.min(1.6, Math.sqrt(dens)));
+    gl.uniform1f(pp.u('uTam'), 1.55 * Math.min(1.6, Math.sqrt(dens)) * (1 + .3 * (E.esF || 0)));
     gl.uniform1f(pp.u('uEsc'), E.h / 1000);
-    gl.uniform1f(pp.u('uInt'), .25 * c.br * E.int * Math.min(2.2, dens) * (1 + (1 - E.h / 1000) * .25) * (1 - E.estela));
+    gl.uniform1f(pp.u('uInt'), .25 * c.br * E.int * Math.min(2.2, dens) * (1 + (1 - E.h / 1000) * .25) * (1 - E.estela) * (1 + .4 * (E.esF || 0)));
     gl.uniform1f(pp.u('uHi'), E.hi); gl.uniform1f(pp.u('uHiG'), E.hiG);
     gl.uniform1f(pp.u('uFoco'), E.foco); gl.uniform1f(pp.u('uDof'), E.reducido || E.movil ? .03 : .055); gl.uniform1f(pp.u('uClaro'), E.claro);
     gl.uniform3fv(pp.u('uRatonP'), r.p); gl.uniform1f(pp.u('uRatonF'), E.reducido ? 0 : r.fuerza);
@@ -602,6 +607,7 @@ void main(){
     peso,
     get listo() { return E.listo; },
     lado(v) { E.ladoObj = v; },
+    escenario(v, y, k) { E.escenaObj = v ? 1 : 0; if (y != null) E.escenaY = y; if (k != null) E.escenaK = k; },
     intensidad(v) { E.intObj = v; },
     resaltar(g) { if (g) { E.hiG = g; E.hiObj = 1; } else E.hiObj = 0; },
     scroll(p) { E.scrollObj = p; },
