@@ -324,7 +324,7 @@
 
   // ═════════ ZONAS OCUPADAS: nada del mundo se dibuja encima del contenido ═════════
   const SEL_CONTENIDO = 'h1, h2, h3, .parrafo, .entradilla, .acciones-heroe, .genoma-chip, .etiqueta, .mundo-ficha, .constelacion, .srv-col > *, .capas, .niveles, .incluye, .tr-col, .formulario, .terminal, .faq, .cinta, .manifiesto-texto, .tres-verbos, .nota, .ruta-texto, .lista-accesible, .cabecera-seccion';
-  const zc = { t: 0, contenido: [], fijos: [] };
+  const zc = { t: 0, contenido: [], fijos: [] }, rango = doc.createRange(), TEXTOS = /^H[1-3]$/;
   const caja = r => ({ left: r.left, top: r.top, right: r.right, bottom: r.bottom });
   function zonas() {
     const ahora = performance.now(); if (ahora - zc.t < 140) return zc; zc.t = ahora;
@@ -332,11 +332,23 @@
     if (!html.classList.contains('explorando')) {
       $$('main > section').forEach(s => {
         const r = s.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
-        $$(SEL_CONTENIDO, s).forEach(e => { const q = e.getBoundingClientRect(); if (q.width > 2 && q.bottom > 0 && q.top < innerHeight) contenido.push(caja(q)); });
+        $$(SEL_CONTENIDO, s).forEach(e => {
+          const q = e.getBoundingClientRect(); if (q.width <= 2 || q.bottom < 0 || q.top > innerHeight) return;
+          // en los textos cuenta lo que ocupan sus líneas, no la caja entera del bloque
+          if (TEXTOS.test(e.tagName) || e.classList.contains('parrafo') || e.classList.contains('entradilla') || e.classList.contains('etiqueta')) {
+            rango.selectNodeContents(e); for (const l of rango.getClientRects()) if (l.width > 1) contenido.push({ left: l.left - 6, right: l.right + 6, top: l.top - 2, bottom: l.bottom + 2 });
+          } else contenido.push(caja(q));
+        });
       });
     }
     const fijos = $$('.barra, .rail, #dock, .ex-rotulo, .ex-salir, .ex-brujula, .ex-mundos, .ex-ayuda, #fichas .ficha').map(e => caja(e.getBoundingClientRect())).filter(r => r.right - r.left > 2);
     zc.contenido = contenido; zc.fijos = fijos;
+    // las etiquetas de ciudad del mapa tampoco se ponen encima del texto
+    document.querySelectorAll('.anot-ciudad').forEach(el => {
+      const r = el.querySelector('.anot-texto').getBoundingClientRect(), c = el.querySelector('i').getBoundingClientRect();
+      const q = { left: Math.min(r.left, c.left), right: Math.max(r.right, c.right), top: Math.min(r.top, c.top), bottom: Math.max(r.bottom, c.bottom) };
+      el.classList.toggle('tapada', contenido.some(z => solapa(q, z, 4)));
+    });
     // el botón del equipo de agentes se aparta al borde si el contenido pasa por debajo
     const dk = $('#dock');
     if (dk) {
@@ -356,6 +368,7 @@
     requestAnimationFrame(bucle);
     if (!Motor || !Motor.listo || !html.classList.contains('listo') || html.classList.contains('cine')) { capaPuntos.style.opacity = '0'; return; }
     capaPuntos.style.opacity = '';
+    zonas();   // zonas ocupadas, dock que se aparta y etiquetas de ciudad (también sin puntos en pantalla)
     const sec = html.dataset.seccion, pagina = SECCIONES_PUNTOS[sec] && ancho();
     const formaVis = Motor.estado().forma;
     const c0 = Motor.proyectar([0, 0, 0]), prof0 = c0 ? c0[2] : 18;

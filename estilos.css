@@ -1032,3 +1032,5 @@ html.puerta-abierta #puerta:not(.saliendo) { display: none; }
 .f-proc li span { white-space: nowrap; overflow-wrap: normal; padding: 0; }
 .f-proc[style*="--n:5"] li:nth-child(even) span, .f-proc[style*="--n:6"] li:nth-child(even) span, .f-proc[style*="--n:7"] li:nth-child(even) span { transform: translateY(15px); }
 .f-proc li:first-child span { justify-self: start; } .f-proc li:last-child span { justify-self: end; }
+
+.anot-ciudad.tapada { opacity: 0 !important; pointer-events: none !important; transition: opacity .25s; }

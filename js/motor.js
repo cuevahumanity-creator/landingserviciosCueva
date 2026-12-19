@@ -262,12 +262,12 @@ void main(){
     ciudad: { dist: 18, elev: .42, rot: .04, fov: 34, y: .1, brillo: 1.5 },
     industria: { dist: 20, elev: .5, rot: .035, fov: 34, y: 0, brillo: 1.3 },
     red: { dist: 17.5, elev: .46, rot: .035, fov: 34, y: .4 },
-    territorio: { dist: 19, elev: .8, osc: .28, oscV: .09, fov: 34, y: -.8, brillo: 1.35, lado: .95 },
+    territorio: { dist: 19, elev: .8, osc: .1, oscV: .09, fov: 34, y: -.8, brillo: 1.35, lado: .95, fijo: 1 },
     orbitas: { dist: 17, elev: .34, rot: .04, fov: 36, y: 0 },
     texto: { dist: 14.5, elev: .04, osc: .22, oscV: .2, fov: 34, y: 0 }
   };
-  const CLAVES = ['dist', 'elev', 'rot', 'fov', 'y', 'osc', 'oscV', 'lado', 'brillo'];
-  const DEF = { rot: 0, osc: 0, oscV: .15, lado: 1, brillo: 1 };
+  const CLAVES = ['dist', 'elev', 'rot', 'fov', 'y', 'osc', 'oscV', 'lado', 'brillo', 'fijo'];
+  const DEF = { rot: 0, osc: 0, oscV: .15, lado: 1, brillo: 1, fijo: 0 };
   const suave = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
   function mezclaCam(a, b, t) {
     const o = {};
@@ -453,6 +453,9 @@ void main(){
     c.lm = lerp(c.lm, o.lado != null ? o.lado : 1, k);
     c.br = lerp(c.br, o.brillo != null ? o.brillo : 1, k);
     if (!E.reducido) c.yaw += dt * (o.rot || 0);
+    // formas con orientación propia (logo, mapa, firma): el giro acumulado vuelve suavemente a la vuelta entera más cercana
+    c.fj = lerp(c.fj || 0, o.fijo || 0, k);
+    if (o.osc || o.fijo) { const vuelta = Math.round(c.yaw / (Math.PI * 2)) * Math.PI * 2; c.yaw = lerp(c.yaw, vuelta, 1 - Math.exp(-dt * 1.8)); }
     E.lado = lerp(E.lado, E.ladoObj, 1 - Math.exp(-dt * 2.6));
     E.int = lerp(E.int, E.intObj, 1 - Math.exp(-dt * 2.4));
     E.hi = lerp(E.hi, E.hiObj, 1 - Math.exp(-dt * 6));
@@ -481,7 +484,8 @@ void main(){
     const sx = retrato ? 0 : E.lado * .36 * c.lm * Math.min(1.1, asp / 1.5);
     const sy = retrato ? (Math.abs(E.ladoObj) > 0 ? .3 : 0) : 0;
     const osc = c.oscAmp * Math.sin(E.t * (o.oscV || .15));
-    const yaw = c.yaw * (1 - Math.min(1, c.oscAmp * 2)) + osc + r.sx * .28 + E.scroll * .55 + ob.yaw;
+    const quieto = 1 - .85 * c.fj;   // el mapa no gira con el desplazamiento ni con el ratón
+    const yaw = c.yaw + osc + (r.sx * .28 + E.scroll * .55) * quieto + ob.yaw;
     const elev = Math.max(.06, Math.min(1.35, c.elev + r.sy * -.12 + E.scroll * .06 + ob.pitch));
     const dist = c.dist * (retrato ? 1.32 : 1) * (1 - E.scroll * .04) * E.zoom;
     const ojo = [Math.sin(yaw) * Math.cos(elev) * dist, c.y + Math.sin(elev) * dist, Math.cos(yaw) * Math.cos(elev) * dist];
