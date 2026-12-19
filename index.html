@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="es" data-tema="niebla">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="CUEVA es el sistema operativo del mundo físico. Un núcleo que une piezas, máquinas, edificios y ciudades. Consultoría, analítica, implantación, licencia, franquicia y laboratorio.">
+<meta name="theme-color" content="#F5F6F8">
+<meta name="robots" content="noindex,nofollow">
+<title>CUEVA · Servicios — El sistema operativo del mundo físico</title>
+<link rel="icon" href="media/cueva_app_icon.svg">
+<script>try{var t=localStorage.getItem('cueva.tema.v5');if(t)document.documentElement.dataset.tema=t;if(sessionStorage.getItem('cueva.puerta.v5')==='1')document.documentElement.classList.add('puerta-abierta');}catch(e){}</script>
+<link rel="stylesheet" href="estilos.css?v=57">
+<script defer src="js/puerta.js?v=57"></script>
+<script defer src="js/formas.js?v=57"></script>
+<script defer src="js/motor.js?v=57"></script>
+<script defer src="js/sonido.js?v=57"></script>
+<script defer src="js/consola.js?v=57"></script>
+<script defer src="js/constelacion.js?v=57"></script>
+<script defer src="ia/cerebro_pesos.js?v=57"></script>
+<script defer src="ia/cerebro.js?v=57"></script>
+<script defer src="ia/agentes.js?v=57"></script>
+<script defer src="ia/triat.js?v=57"></script>
+<script defer src="ia/genoma.js?v=57"></script>
+<script defer src="js/puntos.js?v=57"></script>
+<script defer src="js/sitio.js?v=57"></script>
+<script defer src="js/mundo.js?v=57"></script>
+<script defer src="js/plataforma.js?v=57"></script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="marca" viewBox="0 0 240 240">
+      <circle cx="120" cy="120" r="92" fill="none" stroke="currentColor" stroke-width="7"/>
+      <polygon points="91.56,74.75 91.56,89.25 79.00,96.50 66.44,89.25 66.44,74.75 79.00,67.50" fill="none" stroke="#56DCE6" stroke-width="7"/>
+      <rect x="130" y="72" width="37" height="18" fill="none" stroke="currentColor" stroke-width="7"/>
+      <rect x="70" y="139" width="27" height="27" fill="none" stroke="currentColor" stroke-width="7"/>
+      <rect x="116" y="168" width="45" height="18" fill="none" stroke="#0EA5E9" stroke-width="7"/>
+      <circle cx="120" cy="120" r="7" fill="#F59E0B"/>
+    </symbol>
+  </defs>
+</svg>
+
+
+<!-- Portada con acceso -->
+<div id="puerta" role="dialog" aria-modal="true" aria-labelledby="puerta-t">
+  <canvas id="puerta-lienzo" aria-hidden="true"></canvas>
+  <div class="puerta-centro">
+    <svg class="puerta-marca" viewBox="0 0 240 240" aria-hidden="true">
+      <circle cx="120" cy="120" r="92" pathLength="1"/>
+      <polygon points="91.56,74.75 91.56,89.25 79.00,96.50 66.44,89.25 66.44,74.75 79.00,67.50" pathLength="1" class="c"/>
+      <rect x="130" y="72" width="37" height="18" pathLength="1"/>
+      <rect x="70" y="139" width="27" height="27" pathLength="1"/>
+      <rect x="116" y="168" width="45" height="18" pathLength="1" class="a"/>
+      <circle cx="120" cy="120" r="4" class="n"/>
+    </svg>
+    <p class="puerta-eti">CUEVA OS · Servicios</p>
+    <h1 class="puerta-t" id="puerta-t">El sistema operativo<br>del mundo físico<i>.</i></h1>
+    <p class="puerta-sub">Versión privada de presentación. Introduce el código de acceso.</p>
+    <form class="puerta-codigo" onsubmit="return false" aria-label="Código de acceso de seis cifras">
+      <input inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="one-time-code" aria-label="Cifra 1">
+      <input inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Cifra 2">
+      <input inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Cifra 3">
+      <span aria-hidden="true"></span>
+      <input inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Cifra 4">
+      <input inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Cifra 5">
+      <input inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Cifra 6">
+    </form>
+    <p class="puerta-msg" id="puerta-msg" aria-live="polite"></p>
+  </div>
+  <footer class="puerta-pie"><span>© 2026 CUEVA</span><span>Consultoría · Analítica · Implantación · Licencia · Franquicia · Laboratorio</span></footer>
+</div>
+
+<!-- Arranque del sistema -->
+<div id="arranque" aria-hidden="true">
+  <div class="arranque-centro">
+    <svg class="arranque-marca" viewBox="0 0 240 240">
+      <circle cx="120" cy="120" r="92" pathLength="1"/>
+      <polygon points="91.56,74.75 91.56,89.25 79.00,96.50 66.44,89.25 66.44,74.75 79.00,67.50" pathLength="1" class="c"/>
+      <rect x="130" y="72" width="37" height="18" pathLength="1"/>
+      <rect x="70" y="139" width="27" height="27" pathLength="1"/>
+      <rect x="116" y="168" width="45" height="18" pathLength="1" class="a"/>
+      <path d="M91.8 82H97.2M148.5 90V95M97 152.5H102.3M161 177H166.2" pathLength="1" class="t"/>
+      <circle cx="176" cy="177" r="3.7" class="p"/>
+      <circle cx="120" cy="120" r="2.4" class="n"/>
+    </svg>
+    <ol class="arranque-log"></ol>
+    <div class="arranque-barra"><i></i></div>
+    <p class="arranque-saltar">Pulsa cualquier tecla para entrar</p>
+  </div>
+</div>
+
+<div class="progreso" aria-hidden="true"><i></i></div>
+<canvas id="lienzo" aria-hidden="true"></canvas>
+<svg id="hilos" aria-hidden="true"></svg>
+<div id="puntos" aria-hidden="true"></div>
+<div id="anotaciones" aria-hidden="true"></div>
+<div id="fichas"></div>
+<div class="cursor" aria-hidden="true"><i></i><span class="cursor-pista">arrastra · clic</span></div>
+<div id="aviso" role="status" aria-live="polite"></div>
+<div class="cine-barra" aria-hidden="true"><i></i></div>
+<button class="cine-salir" id="cine-salir" type="button">Salir del modo cine <kbd>Esc</kbd></button>
+
+<a class="saltar" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <a class="logo" href="#inicio" aria-label="CUEVA, inicio">
+    <svg width="34" height="34" aria-hidden="true"><use href="#marca"/></svg><span>CUEVA</span>
+  </a>
+  <nav class="menu" id="menu" aria-label="Principal">
+    <a href="#servicios">Servicios</a>
+    <a href="#nucleo">Núcleo</a>
+    <a href="#mundos">Mundos</a>
+    <a href="#ecosistema">Ecosistema</a>
+    <a href="#triat">Diagnóstico</a>
+    <a href="#red">Territorios</a>
+    <a href="#preguntas">Preguntas</a>
+  </nav>
+  <div class="acciones">
+    <button type="button" class="explorar-boton" id="btn-explorar" aria-label="Explorar el mundo CUEVA (tecla E)" title="Explorar el mundo · E">
+      <span class="ret" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Explorar</span><kbd>E</kbd>
+    </button>
+    <div class="temas" role="group" aria-label="Fondo de la página">
+      <button type="button" data-tema="noche" title="Fondo noche" aria-label="Fondo noche"><i></i></button>
+      <button type="button" data-tema="grafito" title="Fondo grafito" aria-label="Fondo grafito"><i></i></button>
+      <button type="button" data-tema="niebla" title="Fondo claro" aria-label="Fondo claro"><i></i></button>
+    </div>
+    <button class="boton-icono" id="btn-sonido" aria-pressed="false" aria-label="Activar sonido" title="Sonido">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="onda1" d="M4 9v6h4l5 4V5L8 9H4Z"/><path class="onda2" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+    </button>
+    <button class="boton-icono boton-consola" id="btn-paleta" aria-label="Abrir la consola CUEVA (Ctrl+K)" title="Consola · Ctrl+K">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 7 5 5-5 5M11 17h9"/></svg><kbd>Ctrl K</kbd>
+    </button>
+    <a class="boton boton-luz magnetico" href="#contacto">Hablemos</a>
+    <button class="boton-icono hamburguesa" id="btn-menu" aria-expanded="false" aria-controls="menu" aria-label="Menú">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg>
+    </button>
+  </div>
+</header>
+
+<nav class="rail" aria-label="Capítulos"></nav>
+
+<div class="hud" aria-hidden="true">
+  <div><b>CUEVA OS</b> <span class="hud-version">4.0 · núcleo</span></div>
+  <div><span class="hud-k">forma</span> <span id="hud-forma">—</span></div>
+  <div><span class="hud-k">materia</span> <span id="hud-part">—</span></div>
+  <div><span class="hud-k">fps</span> <span id="hud-fps">—</span> <span class="hud-k">·</span> <span id="hud-hora">—</span></div>
+</div>
+
+
+<!-- Modo explorar: rótulo, brújula y mundos -->
+<div class="explorar-hud" id="explorar-hud" hidden>
+  <div class="ex-rotulo"><span class="led"></span><b>Exploración</b><span id="ex-mundo">Núcleo</span><small id="ex-puntos">0 puntos vivos</small></div>
+  <div class="ex-brujula" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27"/><path id="ex-aguja" d="M32 9 37 32H27Z"/><text x="32" y="7">N</text></svg><span id="ex-zoom">1,0×</span></div>
+  <nav class="ex-mundos" id="ex-mundos" aria-label="Mundos"></nav>
+  <p class="ex-ayuda">Arrastra · girar &nbsp;·&nbsp; rueda · acercar &nbsp;·&nbsp; clic en un punto · su ficha &nbsp;·&nbsp; <kbd>Esc</kbd> salir</p>
+  <button type="button" class="ex-salir" id="ex-salir">Volver a la página <kbd>Esc</kbd></button>
+</div>
+
+<main id="contenido">
+
+<!-- 00 · Inicio -->
+<section id="inicio" class="sec heroe" data-forma="nucleo" data-lado="1" data-int="1" data-cap="Núcleo">
+  <div class="contenedor">
+    <p class="etiqueta" data-descifrar><span class="punto"></span>CUEVA OS · Sistema operativo ciberfísico</p>
+    <h1 class="titular" aria-label="El sistema operativo del mundo físico">
+      <span class="linea"><span>El sistema</span></span>
+      <span class="linea"><span>operativo del</span></span>
+      <span class="linea"><span>mundo físico<i class="punto-final">.</i></span></span>
+    </h1>
+    <p class="entradilla">Un solo núcleo que une piezas, máquinas, edificios y ciudades. Recuerda cómo se hizo cada cosa, entiende lo que pasa y ayuda a decidir. Lo llevamos a tu organización como consultoría, analítica, implantación, licencia o franquicia.</p>
+    <div class="acciones-heroe">
+      <a class="boton boton-fuego magnetico" href="#servicios">Ver servicios <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
+      <button class="boton boton-fantasma magnetico" type="button" data-explorar>Explorar el mundo</button>
+      <button class="boton boton-cine magnetico" id="btn-cine" type="button"><span class="cine-icono" aria-hidden="true"></span>Modo cine</button>
+    </div>
+    <button type="button" class="genoma-chip" id="genoma-chip"><span class="led"></span><span id="genoma-chip-t">Tu versión</span></button>
+  </div>
+  <div class="pulso panel-hud" aria-hidden="true">
+    <div class="pulso-titulo"><span class="led"></span>Pulso del sistema <small>· demostración</small></div>
+    <ol id="pulso-lista"></ol>
+  </div>
+  <div class="cinta" aria-hidden="true"><div class="cinta-pista">
+    <span>Construcción industrializada</span><span>Edificios vivos</span><span>Ciudad</span><span>Industria</span><span>Logística</span><span>Vivienda</span><span>Territorio</span><span>Robótica</span>
+    <span>Construcción industrializada</span><span>Edificios vivos</span><span>Ciudad</span><span>Industria</span><span>Logística</span><span>Vivienda</span><span>Territorio</span><span>Robótica</span>
+  </div></div>
+  <p class="pista-interaccion" aria-hidden="true">Pincha en los puntos de la materia · arrastra para girarla</p>
+</section>
+
+<!-- 01 · Manifiesto -->
+<section id="manifiesto" class="sec manifiesto" data-forma="flujo" data-lado="0" data-int=".55" data-cap="Manifiesto">
+  <div class="fijo">
+    <div class="contenedor">
+      <p class="etiqueta" data-descifrar>01 · Manifiesto</p>
+      <p class="manifiesto-texto" id="manifiesto-texto">Durante siglos, lo construido ha sido mudo. Una pieza se colocaba y su historia desaparecía con ella. Nosotros le damos memoria. Cada pieza sabe qué es, de dónde viene y qué le pasa. Cada edificio entiende cómo se usa. Cada ciudad decide con lo que de verdad ocurre.</p>
+      <div class="tres-verbos" aria-label="Recordar, entender, decidir">
+        <span>Recordar</span><span>Entender</span><span>Decidir</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 · Servicios -->
+<section id="servicios" class="sec servicios" data-forma="red" data-lado=".2" data-int=".95" data-cap="Servicios">
+  <div class="contenedor rejilla-servicios">
+    <div class="srv-col">
+      <p class="etiqueta" data-descifrar>02 · Servicios</p>
+      <h2 class="h2">Seis formas<br>de trabajar con CUEVA<i class="punto-final">.</i></h2>
+      <p class="parrafo">Elige un servicio y el mundo se reordena: verás qué resolvemos, qué entregamos y cómo lo medimos. Pincha en sus puntos para ver cada pieza.</p>
+      <div class="perfiles" role="group" aria-label="Elige tu perfil" id="perfiles">
+        <span class="perfiles-k">Soy</span>
+        <button type="button" data-perfil="constructora" aria-pressed="false">Constructora</button>
+        <button type="button" data-perfil="promotora" aria-pressed="false">Promotora o propiedad</button>
+        <button type="button" data-perfil="publica" aria-pressed="false">Administración</button>
+        <button type="button" data-perfil="industria" aria-pressed="false">Industria y logística</button>
+        <button type="button" data-perfil="operador" aria-pressed="false">Operador territorial</button>
+        <button type="button" data-perfil="socio" aria-pressed="false">Inversor o socio</button>
+      </div>
+      <ol class="srv-lista" id="srv-lista"></ol>
+      <p class="ruta-texto" id="ruta-texto" aria-live="polite"></p>
+    </div>
+    <div class="srv-movil" id="srv-movil" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- 03 · Núcleo -->
+<section id="nucleo" class="sec nucleo" data-forma="capas" data-lado="1" data-int=".95" data-cap="Arquitectura">
+  <div class="contenedor rejilla-nucleo">
+    <div class="nucleo-texto">
+      <p class="etiqueta" data-descifrar>03 · Arquitectura</p>
+      <h2 class="h2">Un núcleo.<br>Cinco capas<i class="punto-final">.</i></h2>
+      <p class="parrafo">CUEVA OS no es otra aplicación. Es la capa operativa que se instala debajo de lo que ya usas y hace que materia, máquinas, modelos y personas hablen el mismo idioma.</p>
+      <ol class="capas" id="capas">
+        <li><button data-capa="1" aria-pressed="false"><span class="capa-n">01</span><span class="capa-t">Materia</span><span class="capa-d">Cada pieza con identidad propia, desde la fábrica hasta su segunda vida.</span></button></li>
+        <li><button data-capa="2" aria-pressed="false"><span class="capa-n">02</span><span class="capa-t">Neuronas</span><span class="capa-d">Hardware de campo que lee, mide y avisa. Con red o sin ella.</span></button></li>
+        <li><button data-capa="3" aria-pressed="false"><span class="capa-n">03</span><span class="capa-t">Gemelo</span><span class="capa-d">El modelo vivo que cambia al ritmo de la obra, el edificio y la calle.</span></button></li>
+        <li><button data-capa="4" aria-pressed="false"><span class="capa-n">04</span><span class="capa-t">Inteligencia</span><span class="capa-d">Agentes que proponen. Personas que aprueban. Todo queda trazado.</span></button></li>
+        <li><button data-capa="5" aria-pressed="false"><span class="capa-n">05</span><span class="capa-t">Red</span><span class="capa-d">Operadores, socios y territorios sobre el mismo núcleo.</span></button></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 04 · Mundos -->
+<section id="mundos" class="sec mundos-intro" data-forma="obra" data-lado="1" data-int=".5" data-cap="Mundos">
+  <div class="contenedor">
+    <p class="etiqueta" data-descifrar>04 · Mundos</p>
+    <h2 class="h2 grande">Cuatro mundos.<br>Un mismo núcleo<i class="punto-final">.</i></h2>
+    <p class="parrafo">De la pieza a la ciudad. CUEVA OS escala sin cambiar de lenguaje: lo que aprende una obra lo entiende el edificio, y lo que vive el edificio lo usa la ciudad.</p>
+  </div>
+</section>
+
+<section id="construccion" class="sec mundo" data-forma="obra" data-lado="1" data-int="1" data-cap="Construcción">
+  <div class="contenedor">
+    <article class="mundo-ficha tarjeta" style="--c:var(--naranja)">
+      <span class="mundo-num" aria-hidden="true">01</span>
+      <p class="etiqueta" data-descifrar>Mundo 01 · Construcción industrializada</p>
+      <h3 class="h3">La obra se monta como un sistema<i class="punto-final">.</i></h3>
+      <p class="parrafo">Piezas paramétricas con identidad, montaje guiado y un gemelo que cambia con la obra. Lo que se coloca queda acreditado. Lo que se desmonta puede volver a usarse.</p>
+      <ul class="chips"><li>Identidad por pieza</li><li>Montaje guiado</li><li>Gemelo vivo</li><li>Segunda vida</li></ul>
+    </article>
+  </div>
+</section>
+
+<section id="edificios" class="sec mundo derecha" data-forma="neuronas" data-lado="-1" data-int="1" data-cap="Edificios vivos">
+  <div class="contenedor">
+    <article class="mundo-ficha tarjeta" style="--c:var(--turq)">
+      <span class="mundo-num" aria-hidden="true">02</span>
+      <p class="etiqueta" data-descifrar>Mundo 02 · Edificios vivos</p>
+      <h3 class="h3">El edificio que se explica solo<i class="punto-final">.</i></h3>
+      <p class="parrafo">Neuronas que leen, miden y avisan, también sin conexión. Del fin de obra a la vida diaria sin perder un dato, con una app para quien lo habita.</p>
+      <ul class="chips"><li>Neuronas de campo</li><li>Operación sin red</li><li>Mantenimiento predictivo</li><li>Casa en 3D</li></ul>
+    </article>
+  </div>
+</section>
+
+<section id="ciudad" class="sec mundo" data-forma="ciudad" data-lado="1" data-int="1" data-cap="Ciudad">
+  <div class="contenedor">
+    <article class="mundo-ficha tarjeta" style="--c:var(--cian)">
+      <span class="mundo-num" aria-hidden="true">03</span>
+      <p class="etiqueta" data-descifrar>Mundo 03 · Ciudad</p>
+      <h3 class="h3">Una ciudad que responde<i class="punto-final">.</i></h3>
+      <p class="parrafo">Espacio público con memoria. Cada aviso, cada intervención y cada elemento de calle conectados con quien decide, del parte al cierre verificado.</p>
+      <ul class="chips"><li>Avisos trazables</li><li>Activos urbanos</li><li>Cierre verificado</li><li>Mando territorial</li></ul>
+    </article>
+  </div>
+</section>
+
+<section id="industria" class="sec mundo derecha" data-forma="industria" data-lado="-1" data-int="1" data-cap="Industria">
+  <div class="contenedor">
+    <article class="mundo-ficha tarjeta" style="--c:var(--ambar)">
+      <span class="mundo-num" aria-hidden="true">04</span>
+      <p class="etiqueta" data-descifrar>Mundo 04 · Industria y logística</p>
+      <h3 class="h3">Cadenas que no pierden el rastro<i class="punto-final">.</i></h3>
+      <p class="parrafo">De la fábrica al punto de uso. Identidad, custodia y recepción en una sola línea de tiempo, con robótica y vehículos autónomos que leen el entorno.</p>
+      <ul class="chips"><li>Trazabilidad RFID</li><li>Cadena de custodia</li><li>Expedición y recepción</li><li>AGV y robótica</li></ul>
+    </article>
+  </div>
+</section>
+
+<!-- 05 · Ecosistema -->
+<section id="ecosistema" class="sec ecosistema" data-forma="orbitas" data-lado="0" data-int=".42" data-cap="Ecosistema">
+  <div class="contenedor">
+    <div class="cabecera-seccion">
+      <div>
+        <p class="etiqueta" data-descifrar>05 · Ecosistema</p>
+        <h2 class="h2">Todo nace<br>del mismo núcleo<i class="punto-final">.</i></h2>
+      </div>
+      <p class="parrafo">Sistema constructivo, hardware, software, agentes y red. Cada pieza del ecosistema CUEVA habla el mismo idioma. Arrastra los nodos, tócalos, sacude la constelación.</p>
+    </div>
+    <div class="constelacion tarjeta" id="constelacion" style="--c:var(--cian)">
+      <canvas id="constelacion-lienzo" role="img" aria-label="Mapa interactivo del ecosistema CUEVA. La misma información aparece en la lista accesible."></canvas>
+      <aside class="nodo-ficha" id="nodo-ficha" aria-live="polite">
+        <p class="etiqueta">Selecciona un nodo</p>
+        <h3>CUEVA OS</h3>
+        <p>El núcleo operativo: identidad, eventos, permisos y memoria compartida para todo el ecosistema.</p>
+      </aside>
+      <div class="leyenda" aria-hidden="true">
+        <span><i style="--c:var(--naranja)"></i>Materia</span>
+        <span><i style="--c:var(--turq)"></i>Neuronas</span>
+        <span><i style="--c:var(--azul)"></i>Software</span>
+        <span><i style="--c:var(--cian)"></i>Inteligencia</span>
+        <span><i style="--c:var(--ambar)"></i>Red</span>
+      </div>
+    </div>
+    <details class="lista-accesible">
+      <summary>Ver el ecosistema como lista</summary>
+      <div id="ecosistema-lista"></div>
+    </details>
+  </div>
+</section>
+
+<!-- 06 · Diagnóstico TRIAT -->
+<section id="triat" class="sec triat" data-forma="flujo" data-lado="0" data-int=".16" data-cap="Diagnóstico">
+  <div class="contenedor">
+    <div class="cabecera-seccion">
+      <div>
+        <p class="etiqueta" data-descifrar>06 · Diagnóstico TRIAT</p>
+        <h2 class="h2">Tu diagnóstico,<br>en tres minutos<i class="punto-final">.</i></h2>
+      </div>
+      <p class="parrafo">Cuéntale tu caso con tus palabras. TRIAT lo entiende con un modelo propio, estima tu madurez, dibuja tu proceso, propone la hoja de ruta y simula el impacto con supuestos que puedes cambiar.</p>
+    </div>
+    <div class="tr" id="tr">
+      <div class="tr-col tarjeta" style="--c:var(--naranja)">
+        <div class="tr-paso"><span>1</span>Tu caso</div>
+        <textarea id="tr-texto" rows="4" maxlength="1200" placeholder="Ej.: Somos una constructora con tres obras a la vez, perdemos el rastro de las piezas y las incidencias tardan en cerrarse. Queremos un piloto este trimestre."></textarea>
+        <div class="tr-chips" id="tr-chips"></div>
+        <button type="button" class="boton boton-fuego" id="tr-analizar">Analizar con TRIAT</button>
+        <div class="tr-entendido" id="tr-entendido" hidden></div>
+        <div class="tr-paso" id="tr-paso2" hidden><span>2</span>Ajusta tu madurez</div>
+        <div class="tr-preguntas" id="tr-preguntas" hidden></div>
+      </div>
+      <div class="tr-col tr-res tarjeta" id="tr-res" aria-live="polite" style="--c:var(--cian)">
+        <div class="tr-vacio" id="tr-vacio"><p>El análisis aparecerá aquí.</p><small>Modelo propio · se ejecuta en tu navegador · no se envía nada</small></div>
+        <div class="tr-bloques" id="tr-bloques" hidden>
+          <div class="tr-madurez"><canvas id="tr-radar"></canvas><div class="tr-indice"><b id="tr-ind">0</b><span id="tr-nivel">—</span><small>índice de madurez</small></div></div>
+          <div class="tr-bloque"><h4>Tu proceso</h4><ol class="tr-proceso" id="tr-proceso"></ol></div>
+          <div class="tr-bloque"><h4>Hoja de ruta</h4><ol class="tr-ruta" id="tr-ruta"></ol></div>
+          <div class="tr-bloque tr-sim">
+            <h4>Simulador de impacto <small>Monte Carlo · 3.000 escenarios · orientativo</small></h4>
+            <div class="tr-sliders" id="tr-sliders"></div>
+            <canvas id="tr-hist"></canvas>
+            <div class="tr-cifras" id="tr-cifras"></div>
+          </div>
+          <div class="tr-final">
+            <button type="button" class="boton boton-luz" id="tr-informe">Descargar informe</button>
+            <button type="button" class="boton boton-fantasma" id="tr-enviar">Enviarlo a CUEVA</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 · Red -->
+<section id="red" class="sec red" data-forma="territorio" data-lado="1" data-int="1" data-cap="Territorios">
+  <div class="contenedor">
+    <div class="red-texto">
+      <p class="etiqueta" data-descifrar>07 · Red CUEVA</p>
+      <h2 class="h2">Un núcleo.<br>Muchos territorios<i class="punto-final">.</i></h2>
+      <p class="parrafo">La franquicia CUEVA es progresiva. Empiezas implantando y creces hasta operar un territorio completo, con nuestra tecnología, marca y respaldo.</p>
+      <ol class="niveles" id="niveles">
+        <li><button data-nivel="1"><span class="nivel-n">Nivel I</span><span class="nivel-t">Partner certificado</span><span class="nivel-d">Implanta CUEVA OS en proyectos concretos con soporte central.</span></button></li>
+        <li><button data-nivel="2"><span class="nivel-n">Nivel II</span><span class="nivel-t">Implantador</span><span class="nivel-d">Equipo propio formado, neuronas en stock y cartera de clientes.</span></button></li>
+        <li><button data-nivel="3"><span class="nivel-n">Nivel III</span><span class="nivel-t">Franquicia territorial</span><span class="nivel-d">Operación completa de un territorio: obra, edificios y ciudad.</span></button></li>
+      </ol>
+    </div>
+    <ul class="incluye" aria-label="Qué recibe la red">
+      <li><b>Núcleo</b><span>CUEVA OS y sus módulos</span></li>
+      <li><b>Hardware</b><span>Neuronas y lectores de campo</span></li>
+      <li><b>Academia</b><span>Formación y certificación</span></li>
+      <li><b>Marca</b><span>Identidad y comunicación</span></li>
+      <li><b>Ingeniería</b><span>Soporte técnico de segundo nivel</span></li>
+      <li><b>Comunidad</b><span>Mercado y experiencia compartida</span></li>
+    </ul>
+    <p class="nota">Mapa ilustrativo. Toca una ciudad para abrir tu solicitud de territorio. Cada incorporación se evalúa caso a caso; la disponibilidad y las condiciones se acuerdan tras el estudio.</p>
+  </div>
+</section>
+
+<!-- 08 · Preguntas -->
+<section id="preguntas" class="sec preguntas" data-forma="orbitas" data-lado="0" data-int=".3" data-cap="Preguntas">
+  <div class="contenedor rejilla-preguntas">
+    <div>
+      <p class="etiqueta" data-descifrar>08 · Preguntas</p>
+      <h2 class="h2">Lo que nos<br>preguntan<i class="punto-final">.</i></h2>
+      <p class="parrafo">Respuestas cortas. Las largas, con nuestro equipo de agentes o en una conversación.</p>
+    </div>
+    <div class="faq">
+      <details><summary>¿Tengo que cambiar el software que ya uso?</summary><p>No. CUEVA OS se instala por debajo y se conecta con lo que ya funciona en tu organización. Lo que cambia es que los datos de campo llegan solos y con contexto.</p></details>
+      <details><summary>¿Funciona sin conexión?</summary><p>Sí. Las neuronas guardan lo que ocurre y lo sincronizan cuando vuelve la red. Un sótano o una obra sin cobertura no detienen la operación.</p></details>
+      <details><summary>¿De quién son los datos?</summary><p>De tu organización. Se acuerda dónde se alojan, quién accede y cómo se devuelven al terminar cualquier contrato.</p></details>
+      <details><summary>¿Puedo empezar con algo pequeño?</summary><p>Es lo recomendable: una decisión concreta, un ámbito acotado y una forma clara de medir si funciona. Después se amplía.</p></details>
+      <details><summary>¿La IA decide por mí?</summary><p>No. Los agentes proponen y una persona aprueba. Cada propuesta y cada aprobación quedan registradas.</p></details>
+      <details><summary>¿Qué hace falta para ser franquicia?</summary><p>Capacidad técnica, equipo comercial y vocación de operar un territorio. Empiezas como partner certificado y creces por niveles. Cada incorporación se estudia caso a caso.</p></details>
+      <details><summary>¿Solo sirve para construcción industrializada?</summary><p>Nació ahí, con el sistema EDRO, pero el núcleo es el mismo para edificios, ciudad, industria y logística.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 09 · Consola -->
+<section id="consola" class="sec consola-sec" data-forma="nucleo" data-lado="-1" data-int=".75" data-cap="Consola">
+  <div class="contenedor rejilla-consola">
+    <div class="consola-intro">
+      <p class="etiqueta" data-descifrar>09 · Consola</p>
+      <h2 class="h2">Habla con<br>el núcleo<i class="punto-final">.</i></h2>
+      <p class="parrafo">La web también es un sistema operativo. Escribe <code>ayuda</code>, prueba <code>diagnostico</code> para encontrar tu camino, <code>forma territorio</code> para reordenar la materia o <code>cine</code> para verla entera.</p>
+      <p class="parrafo pequeno">Atajos: <kbd>Ctrl</kbd> + <kbd>K</kbd> consola · <kbd>E</kbd> explorar el mundo. Todo ocurre en tu navegador. No se envía nada.</p>
+    </div>
+    <div class="terminal tarjeta" id="terminal-sec" style="--c:var(--azul)"></div>
+  </div>
+</section>
+
+<!-- 10 · Contacto -->
+<section id="contacto" class="sec contacto" data-forma="texto" data-lado="0" data-int=".75" data-cap="Contacto">
+  <div class="contenedor">
+    <p class="etiqueta" data-descifrar>10 · Contacto</p>
+    <h2 class="h2 grande">Construyamos el sistema operativo de tu organización<i class="punto-final">.</i></h2>
+    <form class="formulario tarjeta" id="formulario" novalidate style="--c:var(--naranja)">
+      <label><span>Nombre</span><input name="nombre" autocomplete="name" required></label>
+      <label><span>Organización</span><input name="organizacion" autocomplete="organization"></label>
+      <label><span>Perfil</span>
+        <select name="perfil">
+          <option>Constructora o industrializador</option>
+          <option>Promotora o propiedad</option>
+          <option>Administración pública</option>
+          <option>Industria y logística</option>
+          <option>Operador territorial</option>
+          <option>Inversor o socio tecnológico</option>
+          <option>Otro</option>
+        </select>
+      </label>
+      <label><span>Me interesa</span>
+        <select name="interes">
+          <option>Consultoría</option><option>Analítica</option><option>Implantación</option><option>Licencia</option><option>Franquicia</option><option>Laboratorio</option><option>Aún no lo sé</option>
+        </select>
+      </label>
+      <label class="ancho"><span>Territorio (si te interesa la franquicia)</span><input name="territorio" placeholder="Ciudad o región"></label>
+      <label class="ancho"><span>Cuéntanos</span><textarea name="mensaje" rows="3" placeholder="Qué quieres transformar, dónde y cuándo."></textarea></label>
+      <div class="formulario-pie ancho">
+        <button class="boton boton-fuego magnetico" type="submit">Preparar mensaje <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
+        <p class="nota" id="formulario-nota">Se abrirá tu correo con el mensaje listo. Esta página no envía ni guarda datos.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="pie">
+  <div class="contenedor pie-rejilla">
+    <div class="pie-logo"><svg width="56" height="56" aria-hidden="true"><use href="#marca"/></svg><span>CUEVA</span></div>
+    <nav aria-label="Pie">
+      <a href="#servicios">Servicios</a><a href="#nucleo">Núcleo</a><a href="#mundos">Mundos</a><a href="#ecosistema">Ecosistema</a><a href="#triat">Diagnóstico</a><a href="#red">Red</a><a href="#contacto">Contacto</a>
+    </nav>
+    <p>Sistemas operativos ciberfísicos para construcción, edificios, ciudad e industria.</p>
+    <p class="pie-legal">© 2026 CUEVA · La materia y las fichas son representaciones conceptuales generadas en tiempo real; los datos de las fichas son ilustrativos.</p>
+  </div>
+</footer>
+
+<!-- Equipo de agentes -->
+<div class="dock" id="dock">
+  <div class="dock-nota" id="dock-nota" role="status"></div>
+  <div class="dock-panel tarjeta" role="dialog" aria-label="Agentes CUEVA">
+    <header><div class="dock-cab" id="dock-cab"></div><button type="button" id="dock-cerrar" aria-label="Cerrar el panel de agentes">×</button></header>
+    <div class="dock-avatares" id="dock-avatares"></div>
+    <div class="dock-registro" id="dock-registro" aria-live="polite"></div>
+    <div class="dock-chips" id="dock-chips"><button type="button">¿Qué hacéis?</button><button type="button">Quiero empezar con algo pequeño</button><button type="button">¿Funciona sin internet?</button><button type="button">¿Qué incluye la licencia?</button></div>
+    <form id="dock-form" autocomplete="off"><label for="dock-entrada" class="sr">Mensaje para el agente</label><input id="dock-entrada" maxlength="600" placeholder="Escribe con tus palabras…"><button type="submit" aria-label="Enviar">→</button></form>
+  </div>
+  <button type="button" class="dock-boton" id="dock-boton" aria-label="Abrir el equipo de agentes CUEVA"><span class="dock-orbe"><i></i><i></i></span><span>Equipo CUEVA</span></button>
+</div>
+
+<dialog id="genoma" class="genoma tarjeta" aria-label="Tu versión de CUEVA" style="--c:var(--cian)">
+  <button type="button" id="genoma-cerrar" class="genoma-cerrar" aria-label="Cerrar">×</button>
+  <div id="genoma-cuerpo"></div>
+</dialog>
+
+<dialog id="paleta" aria-label="Consola CUEVA">
+  <div class="terminal tarjeta" id="terminal-paleta" style="--c:var(--azul)"></div>
+</dialog>
+
+<noscript><p class="sin-js">Esta web funciona mejor con JavaScript activado. Todo el contenido sigue disponible.</p></noscript>
+</body>
+</html>
